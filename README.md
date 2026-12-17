@@ -16,9 +16,11 @@ Key outcomes:
 - Multiple LAN segments (end hosts + servers)
 - Point-to-point inter-router links (commonly /30)
 
-Suggested files:
-- Topology diagram: `images/topology.png`
-- Packet Tracer file: `pkt/COE344_Project.pkt` (rename to match your file)
+![Network topology](images/topology.png)
+
+Files:
+- Packet Tracer file: [`COE344 Project Files/Packet Tracer Files/Project Packet tracer file.pkt`](COE344%20Project%20Files/Packet%20Tracer%20Files/Project%20Packet%20tracer%20file.pkt)
+- Full report with all router outputs: [`COE344 Project Files/COE344Project.docx`](COE344%20Project%20Files/COE344Project.docx)
 
 ---
 
@@ -60,6 +62,14 @@ Connectivity:
 - `ping` between hosts/routers and to servers
 - `traceroute` to confirm path selection
 
+OSPF neighbors on RTR1 (both adjacencies FULL):
+
+![OSPF neighbors on RTR1](images/ospf-neighbors-rtr1.png)
+
+RTR1 routing table: the server networks are reached via 10.14.14.2 (RTR4), the lower-cost primary path:
+
+![RTR1 routing table](images/routing-table-rtr1.png)
+
 Services:
 - DHCP address assignment to hosts
 - DNS name resolution for `www1/2/3.coe344.edu`
@@ -69,7 +79,9 @@ Services:
 
 ## Primary/Backup Path Validation (Traceroute)
 ### Normal State (Primary Path)
-- Traceroute confirms the preferred hop sequence via the primary route.
+- Traceroute confirms the preferred hop sequence via the primary route (RTR1 → RTR4 → RTR5 → RTR6) to all three web servers:
+
+![Traceroute from Host1 to www1/www2/www3](images/traceroute-host1.png)
 
 ### Failure Test (Primary Link Shutdown)
 I simulated a failure by shutting down the interface on a primary inter-router link.
@@ -94,7 +106,7 @@ Post-failure checks:
 ---
 
 ## How to Run
-1. Open the Packet Tracer file: `pkt/COE344_Project.pkt`
+1. Open the Packet Tracer file: `COE344 Project Files/Packet Tracer Files/Project Packet tracer file.pkt`
 2. Review the topology and device configurations (routers + servers + hosts)
 3. Run baseline checks:
    - OSPF neighbors and routes
